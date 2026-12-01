@@ -134,6 +134,20 @@ void updateGeneralPage()
         return;
     }
     pageNeedsUpdate = false;
+    if (scannedDeviceCount == BLE_TAG_DEVICE_COUNT)
+    {
+        genpage_change("All found!", scannedDevicesLines[0]);
+        for (int i = 1; i < BLE_TAG_DEVICE_COUNT; i++)
+        {
+            genpage_remove(scannedDevicesLines[i]);
+        }
+        genpage_set_center();
+        genpage_set_center_vertical();
+        general_page_set_main();
+        vibrateMotor(2000 / VIBRATION_MULTIPLIER, 128);
+        resetSleepDelay(5000);
+        return;
+    }
     for (int i = 0; i < scannedDeviceCount; i++)
     {
         String line = allowedDevices[scannedDevices[i].deviceIndex].name;
