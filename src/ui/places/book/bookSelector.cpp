@@ -66,7 +66,7 @@ void selectedBook()
 void closeBook()
 {
     debugLog("Called closeBook");
-    fsSetString(CONF_BOOK_CURRENT_BOOK, "", "/book/conf/");
+    fsRemoveFile("/book/conf/" + String(CONF_BOOK_CURRENT_BOOK));
     setButton(Back);
     resetBookVars();
 }
