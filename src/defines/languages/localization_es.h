@@ -173,6 +173,7 @@
 #define MENU_MAIN "Menu principal"
 #define MENU_CALENDAR "Calendario"
 #define MENU_SELECT_BOOK "Seleccionar libro"
+#define MENU_CLOSE_BOOK "Cerrar libro"
 #define MENU_ALARMS "Alarmas"
 #define MENU_WEATHER "Clima"
 #define MENU_SETTINGS "Ajustes"

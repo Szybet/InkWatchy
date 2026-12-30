@@ -6,5 +6,6 @@
 
 void initBookSelector();
 void selectedBook();
+void closeBook();
 
 #endif
