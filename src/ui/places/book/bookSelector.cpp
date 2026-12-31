@@ -31,10 +31,16 @@ void initBookSelector()
         root.close();
     }
     debugLog("There are so many books: " + String(books));
-    entryMenu buttons[books];
+    bool hasCurrentBook = (getCurrentBook() != "");
+    entryMenu buttons[books + (hasCurrentBook ? 1 : 0)];
     File root = LittleFS.open("/book/");
     File file = root.openNextFile();
     uint8_t counter = 0;
+    if (hasCurrentBook)
+    {
+        buttons[counter] = {MENU_CLOSE_BOOK, "", closeBook};
+        counter = counter + 1;
+    }
     while (file)
     {
         if (file.isDirectory() == false)
@@ -53,6 +59,14 @@ void selectedBook()
     String latestBook = lastMenuSelected;
     debugLog("Called selectedBook: " + latestBook);
     fsSetString(CONF_BOOK_CURRENT_BOOK, latestBook, "/book/conf/");
+    setButton(Back);
+    resetBookVars();
+}
+
+void closeBook()
+{
+    debugLog("Called closeBook");
+    fsRemoveFile("/book/conf/" + String(CONF_BOOK_CURRENT_BOOK));
     setButton(Back);
     resetBookVars();
 }

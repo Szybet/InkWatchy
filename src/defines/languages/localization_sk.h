@@ -173,6 +173,7 @@
 #define MENU_MAIN "Hlavne menu"
 #define MENU_CALENDAR "Kalendar"
 #define MENU_SELECT_BOOK "Vyber knihu"
+#define MENU_CLOSE_BOOK "Zavriet knihu"
 #define MENU_ALARMS "Alarmy"
 #define MENU_WEATHER "Pocasie"
 #define MENU_SETTINGS "Nastavenia"

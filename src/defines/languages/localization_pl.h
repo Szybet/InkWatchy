@@ -173,6 +173,7 @@
 #define MENU_MAIN "Menu glowne"
 #define MENU_CALENDAR "Kalendarz"
 #define MENU_SELECT_BOOK "Wybierz ksiazke"
+#define MENU_CLOSE_BOOK "Zamknij ksiazke"
 #define MENU_ALARMS "Alarmy"
 #define MENU_WEATHER "Pogoda"
 #define MENU_SETTINGS "Ustawienia"
