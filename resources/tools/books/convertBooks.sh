@@ -15,20 +15,7 @@ for file in ../../personal/books/*; do
         if [[ "$ext" =~ ^(epub|pdf)$ ]]; then
             mutool convert -F text -o "out/$file_no_ext" "$file"
         elif [ "$ext" = "md" ]; then
-            python3 -c '
-import re, sys
-text = open(sys.argv[1], "r", encoding="utf-8", errors="replace").read()
-text = re.sub(r"```.*?```", " ", text, flags=re.S)
-text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)
-text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
-text = re.sub(r"(?m)^#{1,6}\s+", "", text)
-text = re.sub(r"(?m)^>\s*", "", text)
-text = re.sub(r"(?m)^[-*_]{3,}\s*$", " ", text)
-text = re.sub(r"`([^`]+)`", r"\1", text)
-text = re.sub(r"\*{1,3}([^*]+)\*{1,3}", r"\1", text)
-text = re.sub(r"_{1,3}([^_]+)_{1,3}", r"\1", text)
-print(text)
-' "$file" > "out/$file_no_ext"
+            python3 mdToTxt.py "$file" > "out/$file_no_ext"
         else
             cp "$file" "out/$file_no_ext"
         fi
